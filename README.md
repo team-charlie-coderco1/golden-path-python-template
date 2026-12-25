@@ -192,10 +192,24 @@ for immutable version referencing.
 
 ## Integration status
 
-Central reusable workflow integration is configured locally.
+Central reusable workflow integration has been verified
+through GitHub Actions.
 
-Remote GitHub Actions execution and template repository
-configuration are pending verification.
+Main branch CI validation:
+
+- Workflow run: 51852617014
+- Build Container Image: successful.
+- Publish Image to ECR: skipped as expected.
+- Update Development Image Digest: skipped as expected.
+
+Evidence:
+https://github.com/team-charlie-coderco1/golden-path-python-template/actions/runs/51852617014
+
+GitHub template repository configuration has been enabled
+and verified with isTemplate=true.
+
+To create a new Python service repository, select
+"Use this template" on the GitHub repository page.
 
 Live AWS publishing, Kubernetes deployment, Argo CD
 reconciliation, Pod Identity, ingress, DNS and production
