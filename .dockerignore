@@ -1,0 +1,36 @@
+.git
+.github
+.gitignore
+**/.DS_Store
+
+# Environment files and credentials
+**/.env
+**/.env.*
+**/credentials.json
+**/*.pem
+**/*.key
+
+# Terraform state and local files
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform
+
+# Python caches and virtual environments
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+.venv/
+venv/
+
+# Build and coverage artifacts
+build/
+dist/
+**/*.egg-info
+.coverage
+htmlcov/
+coverage.xml
+
+# Documentation
+README.md

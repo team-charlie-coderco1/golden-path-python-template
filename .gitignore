@@ -1,0 +1,38 @@
+# Operating system files
+.DS_Store
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build and coverage artifacts
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+coverage.xml
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.key
+
+# Terraform state and local files
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Editor/IDE
+# .idea/
+# .vscode/
