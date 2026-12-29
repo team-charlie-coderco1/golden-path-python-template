@@ -170,12 +170,14 @@ publishing images from the template repository itself.
 Template publishing safeguards were introduced in
 Golden Path PR #74.
 
-Generated service repositories must configure the following
-GitHub Actions repository variables before publishing:
+Generated service repositories need no repository variables.
+The build takes its names from the repository's own name:
 
-- ECR_REPOSITORY
-- ECR_PUBLISH_ROLE_ARN
-- AWS_ACCOUNT_ID
+- ECR repository: linkly-svc-<repository name>
+- Publishing IAM role: linkly-svc-<repository name>-publish
+
+The front door opens a Terraform pull request for both. Until it is
+merged and applied, a push to main fails at the AWS login.
 
 AWS authentication uses GitHub Actions OIDC rather than
 long-lived AWS access keys.
