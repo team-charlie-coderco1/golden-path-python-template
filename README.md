@@ -1,4 +1,4 @@
-# Golden Path Python Service Template
+# service-template-python
 
 A lightweight Python web service starter for the Team Charlie
 Golden Path internal developer platform.
@@ -67,7 +67,7 @@ dependency is temporarily unavailable.
 ## Application server
 
 The standard-library HTTP server is intended for this
-minimal demonstration service. Production applications
+minimal starter service. Production applications
 should adopt an appropriate production-grade server
 and dependency management strategy.
 
@@ -80,15 +80,14 @@ https://github.com/team-charlie-coderco1/golden-path-gitops
 
 Chart location: charts/service.
 
-The template does not maintain a separate Helm chart.
+This repository does not maintain a separate Helm chart.
 
 ### Service naming
 
 The shared chart derives the service name from the Helm
 release name rather than a separate name value.
 
-The intended ApplicationSet integration derives the
-release name from services/<name>/ in GitOps.
+The release name comes from services/<name>/ in GitOps.
 
 ### Deployment defaults
 
@@ -120,97 +119,26 @@ and immutable digest. The tag provides version traceability.
 
 Required service-specific values are intentionally empty.
 
-## Validation evidence
-
-### Application and container
-
-- Four automated application tests passed.
-- Multi-stage Docker build completed successfully.
-- All three application endpoints returned HTTP 200.
-- Runtime UID and GID verified as 65532.
-- Read-only root filesystem verified.
-- All Linux capabilities dropped.
-- No new privileges enabled.
-- CPU limit of 200m and memory limit of 128Mi verified.
-- Container readiness polling passed on the first attempt.
-
-### Shared chart
-
-Validation performed against:
-
-- Chart: service
-- Chart version: 0.1.0
-- Helm version: v4.3.3
-- GitOps revision: e91d56c7fb1b9da6662b82a4b1c0d3c183a155bd
-
-Strict Helm lint passed.
-
-ServiceAccount, Service, Deployment and Ingress
-manifests rendered successfully.
-
-Service naming, selectors, ports, health probes,
-resource limits and security configuration were reviewed.
-
-Synthetic ownership and image metadata were used
-exclusively for local rendering and must not be deployed.
-
 ## Continuous integration
 
-The template uses the central Golden Path reusable workflow:
+Builds use the central Golden Path reusable workflow:
 
 - Repository: team-charlie-coderco1/golden-path
 - Workflow: .github/workflows/build-and-push.yml
-- Pinned revision: b17e3f7bf5e91a6637c4a3ade1f6b317db6935f4
 
-The workflow runs on pull requests and pushes to main.
+It runs on pull requests and on pushes to main. Images are
+published only from main.
 
-The central workflow builds the container image without
-publishing images from the template repository itself.
+The workflow reference is pinned in .github/workflows/build.yml.
 
-Template publishing safeguards were introduced in
-Golden Path PR #74.
+This repository needs no repository variables.
+The build takes its names from the repository's own name:
 
-Generated service repositories must configure the following
-GitHub Actions repository variables before publishing:
+- ECR repository: linkly-svc-<repository name>
+- Publishing IAM role: linkly-svc-<repository name>-publish
 
-- ECR_REPOSITORY
-- ECR_PUBLISH_ROLE_ARN
-- AWS_ACCOUNT_ID
+The front door opens a Terraform pull request for both. Until it is
+merged and applied, a push to main fails at the AWS login.
 
 AWS authentication uses GitHub Actions OIDC rather than
 long-lived AWS access keys.
-
-The reusable workflow is pinned to a full commit SHA
-for immutable version referencing.
-
-### CI validation
-
-- Reusable workflow caller validated with actionlint v1.7.12.
-- All four Python template publishing safeguards verified
-  at the pinned central workflow revision.
-- Git whitespace validation passed.
-
-## Integration status
-
-Central reusable workflow integration has been verified
-through GitHub Actions.
-
-Main branch CI validation:
-
-- Workflow run: 51852617014
-- Build Container Image: successful.
-- Publish Image to ECR: skipped as expected.
-- Update Development Image Digest: skipped as expected.
-
-Evidence:
-https://github.com/team-charlie-coderco1/golden-path-python-template/actions/runs/51852617014
-
-GitHub template repository configuration has been enabled
-and verified with isTemplate=true.
-
-To create a new Python service repository, select
-"Use this template" on the GitHub repository page.
-
-Live AWS publishing, Kubernetes deployment, Argo CD
-reconciliation, Pod Identity, ingress, DNS and production
-load capacity have not yet been verified.
